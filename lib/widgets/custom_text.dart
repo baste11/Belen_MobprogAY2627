@@ -1,32 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// A small reusable text widget.
-// Use it anywhere you need the same text style, instead of writing
-// the same TextStyle again and again (DRY).
-
+// Reusable text widget (DRY).
 class CustomText extends StatelessWidget {
+  final String text;
+  final double fontSize;
+  final Color color;
+  final FontWeight fontWeight;
+
   const CustomText({
     super.key,
     required this.text,
-    this.fontSize = 15,
-    this.fontWeight = FontWeight.normal,
+    this.fontSize = 14,
     this.color = Colors.black,
+    this.fontWeight = FontWeight.normal,
   });
-
-  final String text;
-  final double fontSize;
-  final FontWeight fontWeight;
-  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return Text(
       text,
       style: TextStyle(
-        fontSize: fontSize.sp,
-        fontWeight: fontWeight,
+        fontSize: fontSize,
         color: color,
+        fontWeight: fontWeight,
       ),
     );
   }

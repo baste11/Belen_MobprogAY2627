@@ -1,75 +1,133 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../widgets/newsfeed_card.dart';
 
-// The newsfeed: a list of two posts.
-// TODO: Post 1 is YOUR post. Replace 'Your Name' with your own name
-// and write your own post text.
-// TODO: Post 2 is by a CLASSMATE you pick. Replace "Classmate's Name"
-// with their name and write their post text.
-
 class Post {
-  Post({
-    required this.authorName,
-    required this.date,
-    required this.text,
-    required this.likes,
-    this.imageAsset,
-  });
-
-  final String authorName;
+  final String name;
   final String date;
   final String text;
-  int likes;
-  final String? imageAsset;
+  final String? imageAsset; // null = no image
+  final int likes;
+  final int comments;
+  final int shares;
+
+  const Post({
+    required this.name,
+    required this.date,
+    required this.text,
+    this.imageAsset,
+    this.likes = 0,
+    this.comments = 0,
+    this.shares = 0,
+  });
 }
 
-class NewsFeedScreen extends StatefulWidget {
+const List<Post> posts = [
+  
+  Post(
+    name: 'Clarence Sebastiane Belen',
+    date: 'December 11, 2026',
+    text: 'haha pa cute e no.',
+    imageAsset: 'assets/images/dog.png',
+    likes: 45,
+    comments: 8,
+    shares: 3,
+  ),
+  Post(
+    name: "Tiffany Lupena",
+    date: 'December 10, 2026',
+    text: "Cute mo Seb <33",
+    likes: 30,
+    comments: 5,
+    shares: 1,
+  ),
+  Post(
+    name: 'Maria Santos',
+    date: 'December 9, 2026',
+    text: 'Beautiful day in Quezon City! Anyone up for coffee later?',
+    likes: 24,
+    comments: 5,
+    shares: 2,
+  ),
+  Post(
+    name: 'John Dela Cruz',
+    date: 'December 8, 2026',
+    text: 'Just finished my Flutter project. Hot reload is magic!',
+    likes: 58,
+    comments: 12,
+    shares: 4,
+  ),
+  Post(
+    name: 'Anna Reyes',
+    date: 'December 7, 2026',
+    text: "Throwback to our last trip. Can't wait for the next one!",
+    imageAsset: 'assets/images/friend.png',
+    likes: 102,
+    comments: 20,
+    shares: 9,
+  ),
+  Post(
+    name: 'Carlo Mendoza',
+    date: 'December 6, 2026',
+    text: 'Group study at the library tonight. Who is joining?',
+    likes: 17,
+    comments: 6,
+    shares: 0,
+  ),
+  Post(
+    name: 'Liza Garcia',
+    date: 'December 5, 2026',
+    text: 'Tried a new siopao na pusa recipe today. It turned out great!',
+    imageAsset: 'assets/images/Siopao.png',
+    likes: 76,
+    comments: 14,
+    shares: 5,
+  ),
+  Post(
+    name: 'Mark Villanueva',
+    date: 'December 4, 2026',
+    text: 'Basketball practice on Saturday morning. Bring water!',
+    likes: 12,
+    comments: 3,
+    shares: 1,
+  ),
+  Post(
+    name: 'Jessa Ramos',
+    date: 'December 3, 2026',
+    text: 'Finally finished all my requirements for this semester.',
+    likes: 88,
+    comments: 19,
+    shares: 6,
+  ),
+  Post(
+    name: 'Paolo Aquino',
+    date: 'December 2, 2026',
+    text: 'Sunset at the bay was unreal today.',
+    imageAsset: 'assets/images/sunset.png',
+    likes: 130,
+    comments: 22,
+    shares: 11,
+  ),
+];
+
+class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
-
-  @override
-  State<NewsFeedScreen> createState() => _NewsFeedScreenState();
-}
-
-class _NewsFeedScreenState extends State<NewsFeedScreen> {
-  final List<Post> _posts = [
-    Post(
-      authorName: 'Clarence Sebastiane Belen',
-      date: 'October 11',
-      text: 'Kamusta!',
-      likes: 100,
-      imageAsset: null,
-    ),
-    Post(
-      authorName: "Tiffany Lupena",
-      date: 'December 2',
-      text: 'ha? unggoy!',
-      likes: 200,
-      // TODO: Add an image file named post_image.png to assets/images/,
-      // or change this path to your own image. If the file is missing,
-      // the card shows a grey placeholder instead of crashing.
-      imageAsset: 'assets/images/monkey.png',
-    ),
-  ];
-
-  void _likePost(int index) {
-    setState(() {
-      _posts[index].likes += 1;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: _posts.length,
+      padding: EdgeInsets.symmetric(vertical: 8.h),
+      itemCount: posts.length,
       itemBuilder: (context, index) {
-        final post = _posts[index];
+        final post = posts[index];
         return NewsFeedCard(
-          authorName: post.authorName,
+          name: post.name,
           date: post.date,
           text: post.text,
-          likes: post.likes,
           imageAsset: post.imageAsset,
-          onLike: () => _likePost(index),
+          likes: post.likes,
+          comments: post.comments,
+          shares: post.shares,
         );
       },
     );

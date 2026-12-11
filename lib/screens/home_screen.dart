@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
+import '../widgets/notification.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,9 +14,19 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
+  // Enhancement 2: the AppBar title changes with the selected tab.
+  static const List<String> _titles = <String>[
+    appName,
+    'Friends',
+    'Notifications',
+    'Menu',
+  ];
+
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
-    Center(child: Text('Notifications')),
+    Center(child: Text('Friends')),
+    NotificationScreen(),
+    Center(child: Text('Menu')),
   ];
 
   @override
@@ -26,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 0,
         scrolledUnderElevation: 0,
         title: Text(
-          'facebook',
+          _titles[_selectedIndex],
           style: TextStyle(
             color: AppColors.facebookBlue,
             fontSize: 28.sp,
@@ -35,6 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       body: IndexedStack(index: _selectedIndex, children: _pages),
+      // Enhancement 3: more BottomNavigationBarItems.
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
@@ -44,12 +56,16 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: (index) => setState(() => _selectedIndex = index),
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.menu), label: 'Menu'),
         ],
       ),
     );
+        
   }
-}
+    
+  }
